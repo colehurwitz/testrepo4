@@ -28,5 +28,13 @@ def update_todo(todo_id):
             return jsonify(todo)
     return jsonify({"error": "Not found"}), 404
 
+@app.route("/todos/<int:todo_id>", methods=["DELETE"])
+def delete_todo(todo_id):
+    for todo in todos:
+        if todo["id"] == todo_id:
+            todos.remove(todo)
+            return jsonify(todo)
+    return jsonify({"error": "Not found"}), 404
+
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
